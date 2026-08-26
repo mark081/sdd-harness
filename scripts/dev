@@ -1,0 +1,49 @@
+#!/bin/sh
+
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/dev <command>
+
+Commands:
+  help       Show this offline developer entrypoint.
+  doctor     Check the task-1.1 repository skeleton.
+
+The implementation toolchain and build/test commands will be selected and
+pinned by TASKS.md task 1.2. Unknown commands fail without changing files.
+EOF
+}
+
+doctor() {
+  missing=0
+  for path in \
+    REQUIREMENTS.md DESIGN.md TASKS.md README.md CONTRIBUTING.md AGENTS.md \
+    src tests contracts templates docs examples .sdd scripts
+  do
+    if [ ! -e "$path" ]; then
+      printf '%s\n' "missing: $path" >&2
+      missing=1
+    fi
+  done
+
+  if [ "$missing" -ne 0 ]; then
+    exit 1
+  fi
+
+  printf '%s\n' 'OK: repository skeleton is present'
+}
+
+case "${1:-help}" in
+  help|-h|--help)
+    usage
+    ;;
+  doctor)
+    doctor
+    ;;
+  *)
+    printf '%s\n' "error: unknown command: $1" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

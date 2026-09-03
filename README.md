@@ -32,3 +32,9 @@ It is intentionally offline and toolchain-neutral until task 1.2 records and pin
 | `scripts/` | Stable developer entrypoints and repository automation. |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing contracts, shared configuration, or authoritative SDD artifacts.
+
+## License
+
+Copyright 2026 Mark Cooper and SierraX Technologies.
+
+Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution information.
